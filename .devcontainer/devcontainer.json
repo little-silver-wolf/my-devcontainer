@@ -21,5 +21,4 @@
     "source=${localEnv:HOME}/frp,target=/tmp/host-frp,type=bind,readonly"
   ],
   "postCreateCommand": "sudo chown -R node:node /home/node/.claude /home/node/.codex && mkdir -p /home/node/.cc-switch /home/node/frp && cp -a /tmp/host-cc-switch/. /home/node/.cc-switch/ && cp -a /tmp/host-frp/. /home/node/frp/ && if ! grep -Fq '# devcontainer template .zshrc' /home/node/.zshrc 2>/dev/null; then cat /workspaces/${localWorkspaceFolderBasename}/.devcontainer/.zshrc >> /home/node/.zshrc; fi",
-  "postStartCommand": "mkdir -p /home/node/frp && cp -a /tmp/host-frp/. /home/node/frp/"
 }
