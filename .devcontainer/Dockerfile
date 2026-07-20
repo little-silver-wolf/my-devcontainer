@@ -7,3 +7,7 @@ RUN curl -fsSL https://github.com/SaladDay/cc-switch-cli/releases/latest/downloa
 
 USER root
 ENV PATH="/home/node/.local/bin:${PATH}"
+
+RUN apt-get update \
+    && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends tmux \
+    && rm -rf /var/lib/apt/lists/*
