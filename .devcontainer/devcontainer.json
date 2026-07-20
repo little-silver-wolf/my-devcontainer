@@ -1,0 +1,25 @@
+{
+  "name": "Node.js Dev Container",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": ".."
+  },
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+  "remoteUser": "node",
+  "forwardPorts": [],
+  "features": {
+    "ghcr.io/devcontainers/features/common-utils:2": {
+      "installZsh": true,
+      "installOhMyZsh": true
+    },
+    "ghcr.io/anthropics/devcontainer-features/claude-code:1.0": {}
+  },
+  "mounts": [
+    "source=claude-code-config-${devcontainerId},target=/home/node/.claude,type=volume",
+    "source=codex-config-${devcontainerId},target=/home/node/.codex,type=volume",
+    "source=${localEnv:HOME}/.cc-switch,target=/tmp/host-cc-switch,type=bind,readonly",
+    "source=${localEnv:HOME}/frp,target=/tmp/host-frp,type=bind,readonly"
+  ],
+  "postCreateCommand": "sudo chown -R node:node /home/node/.claude /home/node/.codex && mkdir -p /home/node/.cc-switch /home/node/frp && cp -a /tmp/host-cc-switch/. /home/node/.cc-switch/ && cp -a /tmp/host-frp/. /home/node/frp/ && if ! grep -Fq '# devcontainer template .zshrc' /home/node/.zshrc 2>/dev/null; then cat /workspaces/${localWorkspaceFolderBasename}/.devcontainer/.zshrc >> /home/node/.zshrc; fi",
+  "postStartCommand": "mkdir -p /home/node/frp && cp -a /tmp/host-frp/. /home/node/frp/"
+}
